@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cor7xyopnogwb"]
+
+[ext_resource type="Script" uid="uid://cbufbqrdk4k5m" path="res://Scenes and Codes/Code/character.gd" id="1_pgthu"]
+[ext_resource type="Texture2D" uid="uid://d34tkn8kii3ct" path="res://Assets/Sights/craftpix-net-529677-free-wizard-sprite-sheets-pixel-art/Fire Wizard/Idle.png" id="1_r8nyh"]
+[ext_resource type="Texture2D" uid="uid://kn5q6wcmmm14" path="res://Assets/Sights/craftpix-net-529677-free-wizard-sprite-sheets-pixel-art/Fire Wizard/Fireball.png" id="2_pgthu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jspme"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r74t3"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxmoi"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wg7e1"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjlj8"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unro2"]
+atlas = ExtResource("1_r8nyh")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_paa5l"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qtid"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhp11"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwkgg"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va3rt"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfs82"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjcs5"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efd8t"]
+atlas = ExtResource("2_pgthu")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w1oiw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jspme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r74t3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxmoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wg7e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjlj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unro2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_paa5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qtid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhp11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwkgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_va3rt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfs82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjcs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efd8t")
+}],
+"loop": false,
+"name": &"Light Torch",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pgthu"]
+
+[node name="Character" type="CharacterBody2D" unique_id=401568958]
+script = ExtResource("1_pgthu")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=520539117]
+sprite_frames = SubResource("SpriteFrames_w1oiw")
+animation = &"Light Torch"
+frame = 7
+frame_progress = 1.0
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1519703801]
+position = Vector2(32, 17)
+shape = SubResource("CircleShape2D_pgthu")
+disabled = true
+
+[node name="Point Label" type="Label" parent="." unique_id=2030411754]
+offset_left = -55.0
+offset_top = 59.0
+offset_right = 32.0
+offset_bottom = 82.0
+text = "Points: N/A"

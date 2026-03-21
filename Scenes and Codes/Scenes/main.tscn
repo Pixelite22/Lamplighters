@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://qluqvfmjautb"]
+
+[ext_resource type="Texture2D" uid="uid://3sn1fxx4kvs4" path="res://Assets/Sights/torchbarer backgrounds.png" id="1_2iq65"]
+[ext_resource type="Script" uid="uid://dgnmplxn6q4ui" path="res://Scenes and Codes/Scenes/main.gd" id="1_6uuf1"]
+[ext_resource type="PackedScene" uid="uid://cor7xyopnogwb" path="res://Scenes and Codes/Scenes/character.tscn" id="2_247wk"]
+[ext_resource type="PackedScene" uid="uid://hqcbym2yfehq" path="res://Scenes and Codes/Scenes/torch.tscn" id="3_fn7q3"]
+[ext_resource type="Script" uid="uid://m2kwl2ioa3fn" path="res://Scenes and Codes/Scenes/countdown_text_box.gd" id="4_fhn07"]
+
+[node name="Main" type="Node2D" unique_id=320236866]
+script = ExtResource("1_6uuf1")
+
+[node name="Timer" type="Timer" parent="." unique_id=1517684953]
+wait_time = 5.0
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=14123892]
+position = Vector2(575.75, 321)
+scale = Vector2(1.542838, 1.7419355)
+texture = ExtResource("1_2iq65")
+
+[node name="Player 1" parent="." unique_id=401568958 groups=["Player 1"] instance=ExtResource("2_247wk")]
+position = Vector2(280.00003, 375)
+scale = Vector2(1.542838, 1.7419355)
+
+[node name="Player 2" parent="." unique_id=1018894041 groups=["Player 2"] instance=ExtResource("2_247wk")]
+position = Vector2(878, 376.00003)
+scale = Vector2(-1.543, 1.742)
+
+[node name="Torch" parent="." unique_id=2132663296 groups=["Player 1"] instance=ExtResource("3_fn7q3")]
+position = Vector2(322, 415)
+
+[node name="Torch2" parent="." unique_id=1209267217 groups=["Player 2"] instance=ExtResource("3_fn7q3")]
+position = Vector2(834, 415)
+
+[node name="Control" type="Control" parent="." unique_id=273637641]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1155.0
+offset_bottom = 648.0
+
+[node name="Countdown Text Box" type="Label" parent="Control" unique_id=1881464025]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -211.5
+offset_bottom = -188.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 65
+text = "Countdown Text box"
+horizontal_alignment = 1
+script = ExtResource("4_fhn07")
+
+[node name="Timer" type="Timer" parent="Control/Countdown Text Box" unique_id=1879764451]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Control/Countdown Text Box/Timer" to="Control/Countdown Text Box" method="_on_timer_timeout"]
